@@ -23,6 +23,7 @@ type RecordRow = {
   paidAmount: number;
   status: "paid" | "unpaid" | "partial";
   paymentDate: string | null;
+  notes?: string;
 };
 
 function computeTotal(r: RecordRow) {
@@ -175,6 +176,7 @@ export default function RecordsPage() {
                   <th>Balance</th>
                   <th>Status</th>
                   <th>Payment date</th>
+                  <th>Notes</th>
                   <th style={{ width: 1 }}></th>
                 </tr>
               </thead>
@@ -196,6 +198,13 @@ export default function RecordsPage() {
                       <td>{formatBDT(balance)}</td>
                       <td><span className={`badge badge-${r.status}`}>{r.status}</span></td>
                       <td>{r.paymentDate ? new Date(r.paymentDate).toLocaleDateString() : <span style={{ color: "var(--muted)" }}>—</span>}</td>
+                      <td style={{ maxWidth: 240 }}>
+                        {r.notes ? (
+                          <span title={r.notes} className="block truncate">{r.notes}</span>
+                        ) : (
+                          <span style={{ color: "var(--muted)" }}>—</span>
+                        )}
+                      </td>
                       <td>
                         <div className="flex gap-1">
                           <Link href={`/records/${r._id}`} className="btn btn-ghost" style={{ padding: "0.4rem" }}>
@@ -242,6 +251,12 @@ export default function RecordsPage() {
                       <div className="font-medium">{formatBDT(balance)}</div>
                     </div>
                   </div>
+                  {r.notes && (
+                    <div className="mt-3 text-sm">
+                      <div style={{ color: "var(--muted)" }}>Notes</div>
+                      <div className="whitespace-pre-wrap">{r.notes}</div>
+                    </div>
+                  )}
                   <div className="mt-3 flex gap-2">
                     <Link href={`/records/${r._id}`} className="btn btn-ghost flex-1">
                       <Pencil size={14} /> Edit
