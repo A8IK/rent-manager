@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { Logo } from "@/components/Logo";
 
 function LoginInner() {
   const router = useRouter();
@@ -46,8 +47,11 @@ function LoginInner() {
 
   return (
     <div className="card w-full max-w-sm p-6">
-      <h1 className="text-xl font-semibold mb-1">Welcome back</h1>
-      <p className="text-sm mb-5" style={{ color: "var(--muted)" }}>
+      <div className="flex justify-center mb-4">
+        <Logo size={44} />
+      </div>
+      <h1 className="text-xl font-semibold mb-1 text-center">Welcome back</h1>
+      <p className="text-sm mb-5 text-center" style={{ color: "var(--muted)" }}>
         Sign in to manage your building rent records.
       </p>
       <form onSubmit={submit} className="space-y-3">
@@ -126,8 +130,11 @@ function SetupForm({ onDone }: { onDone: () => void }) {
 
   return (
     <div className="card w-full max-w-sm p-6">
-      <h1 className="text-xl font-semibold mb-1">First-time setup</h1>
-      <p className="text-sm mb-5" style={{ color: "var(--muted)" }}>
+      <div className="flex justify-center mb-4">
+        <Logo size={44} />
+      </div>
+      <h1 className="text-xl font-semibold mb-1 text-center">First-time setup</h1>
+      <p className="text-sm mb-5 text-center" style={{ color: "var(--muted)" }}>
         Create your admin account. You can change the email and password later.
       </p>
       <form onSubmit={submit} className="space-y-3">
